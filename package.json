@@ -1,0 +1,14 @@
+{
+  "name": "embenhay-cloud",
+  "version": "2.1.0",
+  "description": "embenhay.cloud — video AI cho bé, mobile-first",
+  "scripts": {
+    "start": "live-server public --host=0.0.0.0",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "license": "ISC"
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
+    <title>Em Bé Nhảy — embenhay.cloud</title>
+    <meta name="description" content="Chọn mẫu video, tải ảnh bé — có clip dễ thương trong vài phút. Dành cho mẹ Việt Nam.">
+    <meta name="theme-color" content="#fff5f7">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="favicon.png" sizes="512x512" type="image/png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+</head>
+<body>
+    <header class="header">
+        <a href="#" class="logo" id="logo-home">
+            <span class="logo-icon" aria-hidden="true">
+                <img class="logo-icon-img" src="favicon.png" alt="">
+            </span>
+            <div class="logo-text-wrap">
+                <span class="logo-text" id="brand-title">Em Bé Nhảy</span>
+                <span class="logo-domain">embenhay.cloud</span>
+            </div>
+        </a>
+        <div class="header-actions">
+            <div id="coin-bar" class="coin-bar" aria-live="polite">
+                <span class="coin-prefix">Còn:</span>
+                <strong id="coin-balance">0 video</strong>
+                <button type="button" class="btn-icon" id="btn-topup" aria-label="Nạp tiền">Nạp</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Home: danh sách video mẫu -->
+        <section id="view-home" class="view active">
+            <div class="home-intro">
+                <h1 id="hero-title">Chọn mẫu video cho bé</h1>
+                <p id="hero-desc">Chạm vào mẫu thích → tải ảnh siêu âm hoặc ảnh bé → nhận clip.</p>
+            </div>
+            <div id="home-loading" class="home-loading">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+            <div id="home-video-list" class="video-feed" hidden></div>
+            <p id="home-empty" class="home-empty hidden">Chưa có mẫu video. Bạn cấu hình R2 hoặc <code>sampleVideos</code> trong app-config nhé.</p>
+        </section>
+
+        <!-- Màn quét QR (sau khi chọn gói) -->
+        <section id="view-qr" class="view">
+            <button type="button" class="btn-back" id="btn-qr-back">← Chọn gói khác</button>
+            <h2 class="screen-title">Quét mã chuyển khoản</h2>
+            <p class="qr-package-name" id="qr-package-name"></p>
+            <div class="qr-screen-card">
+                <img id="qr-image" class="qr-image" src="" alt="Mã VietQR">
+                <p class="qr-row">Số tiền: <strong id="qr-amount"></strong></p>
+                <p class="qr-row">Nội dung CK: <strong id="qr-code" class="copyable"></strong></p>
+                <p class="qr-row qr-bank-line" id="qr-bank"></p>
+                <button type="button" class="btn btn-primary btn-block" id="btn-copy-code">Sao chép nội dung CK</button>
+            </div>
+            <p class="qr-hint">Chuyển xong, lượt video tự cộng sau 1–3 phút.</p>
+            <button type="button" class="btn btn-block qr-done-btn" id="btn-qr-done">Xong, về trang chủ</button>
+        </section>
+
+        <!-- Video của tôi -->
+        <section id="view-orders" class="view">
+            <h2 class="screen-title">Video của tôi</h2>
+            <div id="orders-list" class="orders-list">
+                <p class="empty">Chưa có video. Hãy chọn mẫu ở trang chủ nhé!</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom nav (mobile) -->
+    <nav class="bottom-nav" aria-label="Điều hướng">
+        <button type="button" class="nav-item active" data-nav="home">
+            <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="nav-svg">
+                    <path d="M8 6h9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M10 10v4l3-2-3-2Z" fill="currentColor"/>
+                </svg>
+            </span>
+            <span>Mẫu video</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="orders">
+            <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="nav-svg">
+                    <path d="M7 7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14H7V7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M9 9h6M9 13h6M9 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <span>Của tôi</span>
+        </button>
+    </nav>
+
+    <!-- Sheet tạo video (sau khi chọn mẫu) -->
+    <div id="create-overlay" class="overlay hidden" aria-hidden="true"></div>
+    <div id="create-sheet" class="create-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="sheet-handle"></div>
+        <button type="button" class="sheet-close" id="sheet-close" aria-label="Đóng">×</button>
+        <div class="sheet-preview-wrap">
+            <video id="sheet-preview-video" class="sheet-preview" playsinline muted loop poster=""></video>
+            <img id="sheet-preview-img" class="sheet-preview hidden" alt="">
+        </div>
+        <h2 id="sheet-title" class="sheet-title">Tạo video cho bé</h2>
+        <form id="create-form">
+            <label class="upload-zone" id="upload-zone">
+                <input type="file" id="baby-photo" accept="image/*" capture="environment" hidden>
+                <span class="upload-icon">📷</span>
+                <span class="upload-text">Chạm để chọn ảnh bé / siêu âm</span>
+                <div class="upload-preview" id="photo-preview"></div>
+            </label>
+            <p class="sheet-cost">Tốn <span id="order-cost">1</span> lượt / video</p>
+            <button type="submit" class="btn btn-primary btn-block" id="btn-submit-order">
+                Tạo video ngay
+            </button>
+        </form>
+    </div>
+
+    <!-- Topup sheet (không dùng <dialog> để chạy ổn trên iPhone) -->
+    <div id="topup-overlay" class="overlay hidden" aria-hidden="true"></div>
+    <div id="topup-sheet" class="create-sheet hidden" role="dialog" aria-modal="true" aria-label="Nạp tiền">
+        <div class="sheet-handle"></div>
+        <button type="button" class="sheet-close" id="topup-close" aria-label="Đóng">×</button>
+        <h2 class="sheet-title" style="margin-top:0.25rem;">Nạp tiền</h2>
+        <p class="modal-desc" style="text-align:center">Chọn gói → quét mã VietQR. Lượt video tự cộng sau 1–3 phút.</p>
+        <div id="package-list" class="package-list"></div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInAnonymously, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import {
+            getFirestore, doc, getDoc, setDoc, collection, addDoc, query, where,
+            onSnapshot, orderBy, limit, serverTimestamp, runTransaction, getDocs
+        } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        import { firebaseConfig } from './firebase-config.js';
+        import { initApp } from './app.js';
+
+        const app = initializeApp(firebaseConfig);
+        window.fb = {
+            auth: getAuth(app),
+            db: getFirestore(app),
+            GoogleAuthProvider, signInWithPopup, signInAnonymously, signOut, onAuthStateChanged,
+            doc, getDoc, setDoc, collection, addDoc, query, where,
+            onSnapshot, orderBy, limit, serverTimestamp, runTransaction, getDocs
+        };
+        initApp().catch(console.error);
+    </script>
+</body>
+</html>

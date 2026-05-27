@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "embenhay-cloud",
+  "main": "index.js",
+  "compatibility_date": "2026-05-06",
+  "assets": { "directory": "./public" },
+  "observability": { "enabled": true },
+  "vars": {
+    "R2_TEMPLATES_URL": "https://pub-4496e76c4ba34c28980998855e485fbd.r2.dev/api/template.json",
+    "APP_BRAND_NAME": "Em Bé Nhảy"
+  }
+}
